@@ -4,6 +4,7 @@ import com.dannyandson.nutritionalbalance.NutritionalBalance;
 import com.dannyandson.nutritionalbalance.Config;
 import com.dannyandson.nutritionalbalance.events.ClientHelpers;
 import com.dannyandson.nutritionalbalance.gui.NutrientGUI;
+import com.dannyandson.nutritionalbalance.lunchbox.LunchBoxScreen;
 import com.dannyandson.nutritionalbalance.nutrients.Nutrient;
 import com.dannyandson.nutritionalbalance.nutrients.PlayerNutritionData;
 import com.dannyandson.nutritionalbalance.nutrients.WorldNutrients;
@@ -76,6 +77,8 @@ public record PlayerSync(String jsonData, boolean openGUI, String toastStatus) i
             if (packet.openGUI()) {
                 NutrientGUI.open();
             }
+            // Lunchbox screen may already be open showing stale values
+            LunchBoxScreen.refreshIfOpen();
             // Server-driven status toast: shown only when the server flagged a status change,
             // and only if this client has toasts enabled.
             if (!packet.toastStatus().isEmpty() && Config.SHOW_THRESHOLD_TOAST.get()) {

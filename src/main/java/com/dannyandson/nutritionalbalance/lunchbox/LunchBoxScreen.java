@@ -55,6 +55,14 @@ public class LunchBoxScreen extends AbstractContainerScreen<LunchBoxMenu> implem
         guiGraphics.blit(RenderPipelines.GUI_TEXTURED, GUI, x, y, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
     }
 
+    /** Rebuilds the nutrient display if a lunchbox screen is open, e.g. after a PlayerSync arrives. */
+    public static void refreshIfOpen() {
+        if (Minecraft.getInstance().screen instanceof LunchBoxScreen screen) {
+            screen.rebuildWidgets();
+            screen.renderActiveOverlays();
+        }
+    }
+
     private void toggleActive(int slot) {
         lunchBoxMenu.setActiveSlot(slot);
         renderActiveOverlays();
