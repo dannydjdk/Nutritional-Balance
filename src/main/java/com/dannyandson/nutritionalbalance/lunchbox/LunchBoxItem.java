@@ -2,11 +2,14 @@ package com.dannyandson.nutritionalbalance.lunchbox;
 
 import com.dannyandson.nutritionalbalance.network.LunchBoxActiveItemSync;
 import com.dannyandson.nutritionalbalance.network.ModNetworkHandler;
+import com.dannyandson.nutritionalbalance.network.PlayerSync;
+import com.dannyandson.nutritionalbalance.nutrients.PlayerNutritionData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.SimpleMenuProvider;
@@ -64,6 +67,9 @@ public class LunchBoxItem extends Item {
 
             } else if (!level.isClientSide() && !(player.containerMenu instanceof LunchBoxMenu) && hand==InteractionHand.MAIN_HAND){
                 LunchBoxContainer container = LunchBoxContainer.get(stack);
+                // Send current nutrient values so the lunchbox screen doesn't show the stale client cache
+                if (player instanceof ServerPlayer serverPlayer)
+                    ModNetworkHandler.sendToClient(new PlayerSync(PlayerNutritionData.getWorldNutritionData().getNutritionalBalancePlayer(serverPlayer)), serverPlayer);
 
                 player.openMenu(new SimpleMenuProvider((containerId, playerInventory, playerEntity) -> new LunchBoxMenu(containerId, playerInventory, container), Component.translatable(this.getDescriptionId(stack))));
             }

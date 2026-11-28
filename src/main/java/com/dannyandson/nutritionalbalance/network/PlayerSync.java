@@ -3,6 +3,7 @@ package com.dannyandson.nutritionalbalance.network;
 import com.dannyandson.nutritionalbalance.NutritionalBalance;
 import com.dannyandson.nutritionalbalance.events.ClientHelpers;
 import com.dannyandson.nutritionalbalance.gui.NutrientGUI;
+import com.dannyandson.nutritionalbalance.lunchbox.LunchBoxScreen;
 import com.dannyandson.nutritionalbalance.nutrients.Nutrient;
 import com.dannyandson.nutritionalbalance.nutrients.PlayerNutritionData;
 import com.dannyandson.nutritionalbalance.nutrients.WorldNutrients;
@@ -69,6 +70,8 @@ public record PlayerSync(String jsonData, boolean openGUI) implements CustomPack
             if (packet.openGUI()) {
                 NutrientGUI.open();
             }
+            // Lunchbox screen may already be open showing stale values
+            LunchBoxScreen.refreshIfOpen();
         });
     }
 }
