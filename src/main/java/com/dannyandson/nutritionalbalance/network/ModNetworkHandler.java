@@ -12,7 +12,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 public class ModNetworkHandler {
 
     public static void registerMessages(RegisterPayloadHandlersEvent event) {
-        final PayloadRegistrar registrar = event.registrar(NutritionalBalance.MODID).versioned("3.1");
+        final PayloadRegistrar registrar = event.registrar(NutritionalBalance.MODID).versioned("3.2");
 
         registrar.playToClient(PlayerSync.TYPE, PlayerSync.STREAM_CODEC, PlayerSync::handle);
         registrar.playToServer(GUITrigger.TYPE, GUITrigger.STREAM_CODEC, GUITrigger::handle);
