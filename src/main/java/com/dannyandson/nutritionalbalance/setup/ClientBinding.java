@@ -16,7 +16,9 @@ public class ClientBinding {
 
     @SubscribeEvent
     public static void wheelEvent(final InputEvent.MouseScrollingEvent mouseScrollEvent) {
-        if (mouseScrollEvent.isCanceled() || mouseScrollEvent.getScrollDeltaY() == 0) return;
+        // macOS reports shift+wheel as horizontal scroll; fall back to X the same way vanilla's hotbar does
+        double delta = mouseScrollEvent.getScrollDeltaY() != 0 ? mouseScrollEvent.getScrollDeltaY() : -mouseScrollEvent.getScrollDeltaX();
+        if (mouseScrollEvent.isCanceled() || delta == 0) return;
         Player player = Minecraft.getInstance().player;
         if (player != null && player.isSecondaryUseActive() && player.getMainHandItem().getItem() instanceof LunchBoxItem lunchBoxItem) {
             ItemStack lunchBoxStack = player.getMainHandItem();
@@ -28,7 +30,7 @@ public class ClientBinding {
                     maxSlot = i;
             }
             if (maxSlot!=null){
-                boolean reverse = mouseScrollEvent.getScrollDeltaY() < 0;
+                boolean reverse = delta < 0;
                 ItemStack activeStack;
                 if (activeSlot == null) {
                     activeStack = lunchBoxItem.getItemStack(lunchBoxStack, (reverse)?maxSlot:0);
